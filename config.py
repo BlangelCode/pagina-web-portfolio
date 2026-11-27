@@ -31,10 +31,13 @@ URL_GITHUB = "https://github.com/BlangelCode"
 URL_ITCHIO = "https://blangel.itch.io/"
 URL_TWITTER = "https://x.com/BlangelCode"
 EMAIL_CONTACT = "blangel.code@gmail.com"
+URL_CV = "https://drive.google.com/file/d/1Tm-4IE8M8WO2eed_B1n-uBJ09EbaDazp/view?usp=sharing"
 
 URL_PROJECT_TODO = "https://github.com/BlangelCode/to-do-list"
 URL_PROJECT_GAME = "https://blangel.itch.io/"
 URL_PROJECT_LIBRARY = "https://github.com/BlangelCode/sistema-de-gestion-de-biblioteca"
+URL_PROJECT_DEMO_BEFORE_SENDING = "https://blangelcode.github.io/before-sending/"
+URL_PROJECT_REPO_BEFORE_SENDING = "https://github.com/BlangelCode/before-sending"
 
 # ==============================================================================
 # RUTAS DE RECURSOS (MATERIALES DISPONIBLES)
@@ -63,3 +66,6 @@ IMG_PROJECT_LIBRARY_3 = "material_disponible/proyecto-biblioteca-3.png"
 IMG_PROJECT_LIBRARY_4 = "material_disponible/proyecto-biblioteca-4.png"
 IMG_PROJECT_CHATBOT_1 = "material_disponible/proyecto-chatbot-whatsapp-1.png"
 IMG_PROJECT_CHATBOT_2 = "material_disponible/proyecto-chatbot-whatsapp-2.png"
+IMG_PROJECT_BEFORE_SENDING_1 = "material_disponible/before-sending-1.png"
+IMG_PROJECT_BEFORE_SENDING_2 = "material_disponible/before-sending-2.png"
+IMG_PROJECT_BEFORE_SENDING_3 = "material_disponible/before-sending-3.png"

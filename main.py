@@ -43,7 +43,12 @@ from config import (
     IMG_PROJECT_LIBRARY_3,
     IMG_PROJECT_LIBRARY_4,
     IMG_PROJECT_CHATBOT_1,
-    IMG_PROJECT_CHATBOT_2
+    IMG_PROJECT_CHATBOT_2,
+    IMG_PROJECT_BEFORE_SENDING_1,
+    IMG_PROJECT_BEFORE_SENDING_2,
+    IMG_PROJECT_BEFORE_SENDING_3,
+    URL_PROJECT_DEMO_BEFORE_SENDING,
+    URL_PROJECT_REPO_BEFORE_SENDING,
 )
 from structures import ProjectCardData, SkillCardData, SocialLinkData, create_social_button, project_card, skill_card
 
@@ -133,9 +138,17 @@ SPANISH_TO_ENGLISH = {
         ): (
             "A functional WhatsApp bot that connects to a database, answers questions using its information, and remembers previous conversations. Built with n8n."
         ),
+        "Before Sending": "Before Sending",
+        (
+            "Una herramienta local, ligera y centrada en la privacidad, que ayuda a los usuarios a detectar y reemplazar información confidencial antes de compartir texto con modelos de IA, servicios o redes sociales."
+        ): (
+            "A lightweight, privacy-first local tool that helps users detect and replace sensitive information before sharing text with AI models, services, or social media"
+        ),
         "Productividad": "Productivity",
         "Automatización": "Automation",
+        "Privacidad": "Privacy",
         "Finanzas": "Finance",
+        "Anonimato": "Anonimate",
         "Clientes": "Customers",
         "Código en GitHub": "Source Code on GitHub",
         "Ver proyecto": "View Project",
@@ -253,7 +266,7 @@ def build_portfolio(page: ft.Page) -> None:
                         ),
                         ft.OutlinedButton(
                             "Descargar CV",
-                            url="https://drive.google.com/file/d/1x5qxrrYMSHKY2qzhuOzkEBTc26IvGcpt/view?usp=sharing",
+                            url="https://drive.google.com/file/d/1Tm-4IE8M8WO2eed_B1n-uBJ09EbaDazp/view?usp=sharing",
                             icon=ft.Icons.DOWNLOAD,
                             style=ft.ButtonStyle(shape=ft.RoundedRectangleBorder(radius=14)),
                         ),
@@ -436,16 +449,27 @@ def build_portfolio(page: ft.Page) -> None:
             repo_url=None,
             demo_url=None,
         ),
+        ProjectCardData(
+            title="Before Sending",
+            images=(IMG_PROJECT_BEFORE_SENDING_1, IMG_PROJECT_BEFORE_SENDING_2, IMG_PROJECT_BEFORE_SENDING_3),
+            description="Un Bot Funcional Para WhatsApp Capaz de Conectarse A Una Base De Datos Dar Respuestas Con Informaciòn De Allí Y Pudiendo Recordar Conversaciones Anteriores. Creado Con N8N.",
+            tags=("Privacidad", "Automatización", "Anonimato", "Productividad", "Web"),
+            repo_url=URL_PROJECT_REPO_BEFORE_SENDING,
+            demo_url=URL_PROJECT_DEMO_BEFORE_SENDING,
+        ),
     ]
 
     project_card_controls = [project_card(item, page) for item in project_items]
-    projects_row = ft.Row(
-        controls=[card for card, _ in project_card_controls],
-        wrap=True,
+    projects_row = ft.GridView(
+        runs_count=2,
+        max_extent=800,
+        child_aspect_ratio=1.00,
         spacing=22,
-        key=ft.ScrollKey("proyectos"),
         run_spacing=22,
-        width=1200,
+        controls=[card for card, _ in project_card_controls],
+        height=800,
+        key=ft.ScrollKey("proyectos"),
+        scroll=ft.Scrollbar(thumb_visibility=True,thickness=8,track_visibility=True,interactive=True),
     )
     projects_content = ft.Column(
         controls=[
