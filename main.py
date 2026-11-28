@@ -452,8 +452,8 @@ def build_portfolio(page: ft.Page) -> None:
         ProjectCardData(
             title="Before Sending",
             images=(IMG_PROJECT_BEFORE_SENDING_1, IMG_PROJECT_BEFORE_SENDING_2, IMG_PROJECT_BEFORE_SENDING_3),
-            description="Un Bot Funcional Para WhatsApp Capaz de Conectarse A Una Base De Datos Dar Respuestas Con Informaciòn De Allí Y Pudiendo Recordar Conversaciones Anteriores. Creado Con N8N.",
-            tags=("Privacidad", "Automatización", "Anonimato", "Productividad", "Web"),
+            description="Una herramienta local, ligera y centrada en la privacidad, que ayuda a los usuarios a detectar y reemplazar información confidencial antes de compartir texto con modelos de IA, servicios o redes sociales.",
+            tags=("Privacidad", "HTML", "CSS", "Javascript", "Anonimato", "Productividad", "Web"),
             repo_url=URL_PROJECT_REPO_BEFORE_SENDING,
             demo_url=URL_PROJECT_DEMO_BEFORE_SENDING,
         ),
