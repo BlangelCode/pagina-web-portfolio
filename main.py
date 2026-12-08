@@ -28,6 +28,7 @@ from config import (
     ICON_TWITTER,
     ICON_VSCODE,
     ICON_N8N,
+    ICON_RUST,
     IMG_PROJECT_GAME_1,
     IMG_PROJECT_GAME_2,
     IMG_PROJECT_TODO,
@@ -49,6 +50,11 @@ from config import (
     IMG_PROJECT_BEFORE_SENDING_3,
     URL_PROJECT_DEMO_BEFORE_SENDING,
     URL_PROJECT_REPO_BEFORE_SENDING,
+    IMG_PROJECT_CVPASE_1,
+    IMG_PROJECT_CVPASE_2,
+    IMG_PROJECT_CVPASE_3,
+    URL_PROJECT_CVPASE,
+    URL_CV
 )
 from structures import ProjectCardData, SkillCardData, SocialLinkData, create_social_button, project_card, skill_card
 
@@ -92,6 +98,9 @@ SPANISH_TO_ENGLISH = {
         "Desarrollo backend, automatización, lógica de negocio y aplicaciones interactivas con enfoque en rendimiento y mantenibilidad.": (
             "Backend development, automation, business logic, and interactive applications focused on performance and maintainability."
         ),
+        "Rust es un lenguaje de programación compilado y de bajo nivel enfocado en seguridad de memoria, alto rendimiento y concurrencia sin recolector de basura, ideal para sistemas, herramientas CLI, embebidos y web.": (
+            "Rust is a compiled, low-level programming language focused on memory safety, high performance, and garbage-collector-free concurrency, well suited for systems software, CLI tools, embedded devices, and the web."
+        ),
         "Diseño de esquemas, consultas relacionales, integración de SQLite y arquitectura de datos aplicando buenas prácticas.": (
             "Schema design, relational queries, SQLite integration, and data architecture built around best practices."
         ),
@@ -123,6 +132,11 @@ SPANISH_TO_ENGLISH = {
             "Juego roguelite pixel-art con mecánicas de progreso, dificultad creciente y experiencia jugable pensada para navegador, Windows y móvil."
         ): (
             "A pixel-art roguelite with progression mechanics, increasing difficulty, and gameplay designed for browsers, Windows, and mobile devices."
+        ),
+        (
+            "CVPase es una aplicación de escritorio en Python y Flet para crear y optimizar currículums con análisis ATS bilingüe, simulación de entrevistas por rol, exportación a PDF en varios diseños y tarjetas QR, funcionando tanto en modo local como con asistencia opcional de Gemini."
+        ): (
+            "CVPase is a Python and Flet desktop application for building and optimizing resumes with bilingual ATS analysis, role-specific interview preparation, multi-layout PDF exports, and QR contact cards, supporting both offline local mode and optional Gemini AI assistance."
         ),
         "Sistema De Gestión De Biblioteca": "Library Management System",
         (
@@ -266,7 +280,7 @@ def build_portfolio(page: ft.Page) -> None:
                         ),
                         ft.OutlinedButton(
                             "Descargar CV",
-                            url="https://drive.google.com/file/d/1Tm-4IE8M8WO2eed_B1n-uBJ09EbaDazp/view?usp=sharing",
+                            url=URL_CV,
                             icon=ft.Icons.DOWNLOAD,
                             style=ft.ButtonStyle(shape=ft.RoundedRectangleBorder(radius=14)),
                         ),
@@ -369,6 +383,11 @@ def build_portfolio(page: ft.Page) -> None:
             description="Desarrollo backend, automatización, lógica de negocio y aplicaciones interactivas con enfoque en rendimiento y mantenibilidad.",
         ),
         SkillCardData(
+            title="Rust",
+            icon=ICON_RUST,
+            description="Rust es un lenguaje de programación compilado y de bajo nivel enfocado en seguridad de memoria, alto rendimiento y concurrencia sin recolector de basura, ideal para sistemas, herramientas CLI, embebidos y web.",
+        ),
+        SkillCardData(
             title="SQL",
             icon=ICON_SQL,
             description="Diseño de esquemas, consultas relacionales, integración de SQLite y arquitectura de datos aplicando buenas prácticas.",
@@ -418,12 +437,19 @@ def build_portfolio(page: ft.Page) -> None:
 
     project_items = [
         ProjectCardData(
-            title="Lista de Tareas",
-            images=(IMG_PROJECT_TODO,),
-            description="Aplicación para organizar tareas diarias con filtros, edición, eliminación, notificaciones nativas en Windows y almacenamiento local con SQLite.",
-            tags=("Python", "Flet", "SQLite", "Productividad"),
-            repo_url=URL_PROJECT_TODO,
-            demo_url=None,
+            title="Before Sending",
+            images=(IMG_PROJECT_BEFORE_SENDING_1, IMG_PROJECT_BEFORE_SENDING_2, IMG_PROJECT_BEFORE_SENDING_3),
+            description="Una herramienta local, ligera y centrada en la privacidad, que ayuda a los usuarios a detectar y reemplazar información confidencial antes de compartir texto con modelos de IA, servicios o redes sociales.",
+            tags=("Privacidad", "HTML", "CSS", "Javascript", "Anonimato", "Productividad", "Web"),
+            repo_url=URL_PROJECT_REPO_BEFORE_SENDING,
+            demo_url=URL_PROJECT_DEMO_BEFORE_SENDING,
+        ),
+        ProjectCardData(
+            title="CVPase",
+            images=(IMG_PROJECT_CVPASE_1, IMG_PROJECT_CVPASE_2, IMG_PROJECT_CVPASE_3),
+            description="CVPase es una aplicación de escritorio en Python y Flet para crear y optimizar currículums con análisis ATS bilingüe, simulación de entrevistas por rol, exportación a PDF en varios diseños y tarjetas QR, funcionando tanto en modo local como con asistencia opcional de Gemini.",
+            tags=("Privacidad", "Python", "Flet", "CV", "Anonimato", "Productividad"),
+            repo_url=URL_PROJECT_CVPASE,
         ),
         ProjectCardData(
             title="The Decimal Dungeon Abyss",
@@ -434,14 +460,6 @@ def build_portfolio(page: ft.Page) -> None:
             demo_url=URL_PROJECT_GAME,
         ),
         ProjectCardData(
-            title="Sistema De Gestión De Biblioteca",
-            images=(IMG_PROJECT_LIBRARY_1, IMG_PROJECT_LIBRARY_2, IMG_PROJECT_LIBRARY_3, IMG_PROJECT_LIBRARY_4),
-            description="Aplicación para tener un inventario, obetener reportes y realizar prestamos de libros a usuarios, cuenta con avisos de retrasos y usa una base de datos SQLite local.",
-            tags=("Python", "Flet", "SQLite", "Finanzas", "Productividad"),
-            repo_url=URL_PROJECT_LIBRARY,
-            demo_url=None,
-        ),
-        ProjectCardData(
             title="ChatBot Para WhatsApp",
             images=(IMG_PROJECT_CHATBOT_1, IMG_PROJECT_CHATBOT_2),
             description="Un Bot Funcional Para WhatsApp Capaz de Conectarse A Una Base De Datos Dar Respuestas Con Informaciòn De Allí Y Pudiendo Recordar Conversaciones Anteriores. Creado Con N8N.",
@@ -450,12 +468,20 @@ def build_portfolio(page: ft.Page) -> None:
             demo_url=None,
         ),
         ProjectCardData(
-            title="Before Sending",
-            images=(IMG_PROJECT_BEFORE_SENDING_1, IMG_PROJECT_BEFORE_SENDING_2, IMG_PROJECT_BEFORE_SENDING_3),
-            description="Una herramienta local, ligera y centrada en la privacidad, que ayuda a los usuarios a detectar y reemplazar información confidencial antes de compartir texto con modelos de IA, servicios o redes sociales.",
-            tags=("Privacidad", "HTML", "CSS", "Javascript", "Anonimato", "Productividad", "Web"),
-            repo_url=URL_PROJECT_REPO_BEFORE_SENDING,
-            demo_url=URL_PROJECT_DEMO_BEFORE_SENDING,
+            title="Sistema De Gestión De Biblioteca",
+            images=(IMG_PROJECT_LIBRARY_1, IMG_PROJECT_LIBRARY_2, IMG_PROJECT_LIBRARY_3, IMG_PROJECT_LIBRARY_4),
+            description="Aplicación para tener un inventario, obetener reportes y realizar prestamos de libros a usuarios, cuenta con avisos de retrasos y usa una base de datos SQLite local.",
+            tags=("Python", "Flet", "SQLite", "Finanzas", "Productividad"),
+            repo_url=URL_PROJECT_LIBRARY,
+            demo_url=None,
+        ),
+        ProjectCardData(
+            title="Lista de Tareas",
+            images=(IMG_PROJECT_TODO,),
+            description="Aplicación para organizar tareas diarias con filtros, edición, eliminación, notificaciones nativas en Windows y almacenamiento local con SQLite.",
+            tags=("Python", "Flet", "SQLite", "Productividad"),
+            repo_url=URL_PROJECT_TODO,
+            demo_url=None,
         ),
     ]
 

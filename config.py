@@ -31,13 +31,14 @@ URL_GITHUB = "https://github.com/BlangelCode"
 URL_ITCHIO = "https://blangel.itch.io/"
 URL_TWITTER = "https://x.com/BlangelCode"
 EMAIL_CONTACT = "blangel.code@gmail.com"
-URL_CV = "https://drive.google.com/file/d/1Tm-4IE8M8WO2eed_B1n-uBJ09EbaDazp/view?usp=sharing"
+URL_CV = "https://drive.google.com/file/d/1oS8AZil3uPKgvL6kKNJmJNE-_CG5N0ME/view?usp=sharing"
 
 URL_PROJECT_TODO = "https://github.com/BlangelCode/to-do-list"
 URL_PROJECT_GAME = "https://blangel.itch.io/"
 URL_PROJECT_LIBRARY = "https://github.com/BlangelCode/sistema-de-gestion-de-biblioteca"
 URL_PROJECT_DEMO_BEFORE_SENDING = "https://blangelcode.github.io/before-sending/"
 URL_PROJECT_REPO_BEFORE_SENDING = "https://github.com/BlangelCode/before-sending"
+URL_PROJECT_CVPASE = "https://github.com/BlangelCode/cvpase"
 
 # ==============================================================================
 # RUTAS DE RECURSOS (MATERIALES DISPONIBLES)
@@ -45,6 +46,7 @@ URL_PROJECT_REPO_BEFORE_SENDING = "https://github.com/BlangelCode/before-sending
 PATH_PROFILE_PIC = "material_disponible/Foto de perfil 2.png"
 
 # Iconos de habilidades
+ICON_RUST = "material_disponible/rust.svg"
 ICON_PYTHON = "material_disponible/python-svgrepo-com.svg"
 ICON_SQL = "material_disponible/db-svgrepo-com.svg"
 ICON_FLET = "material_disponible/logo-flet.svg"
@@ -69,3 +71,6 @@ IMG_PROJECT_CHATBOT_2 = "material_disponible/proyecto-chatbot-whatsapp-2.png"
 IMG_PROJECT_BEFORE_SENDING_1 = "material_disponible/before-sending-1.png"
 IMG_PROJECT_BEFORE_SENDING_2 = "material_disponible/before-sending-2.png"
 IMG_PROJECT_BEFORE_SENDING_3 = "material_disponible/before-sending-3.png"
+IMG_PROJECT_CVPASE_1 = "material_disponible/proyecto-cvpase-1.png"
+IMG_PROJECT_CVPASE_2 = "material_disponible/proyecto-cvpase-2.png"
+IMG_PROJECT_CVPASE_3 = "material_disponible/proyecto-cvpase-3.png"
